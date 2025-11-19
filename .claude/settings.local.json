@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app:*)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --src --import-alias \"@/*\" --yes)",
+      "Bash(npm install)",
+      "Bash(mkdir:*)",
+      "Bash(npm run build:*)",
+      "Bash(rm:*)",
+      "Bash(if [ ! -d \"C:\\Users\\musta\\Videos\\imaginta\\src\\components\\hero\" ])",
+      "Bash(then mkdir \"C:\\Users\\musta\\Videos\\imaginta\\src\\components\\hero\")",
+      "Bash(fi)",
+      "mcp__ide__getDiagnostics",
+      "Bash(dir /s /b \"C:\\Users\\musta\\Videos\\imaginta\\src\\components\")",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
