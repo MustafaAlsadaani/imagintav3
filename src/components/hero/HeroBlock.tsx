@@ -221,7 +221,7 @@ export default function HeroBlock() {
               color: '#D4C4B0', // Warm muted beige
             }}
           >
-            Imaginta is officially open. We are accepting a limited number of businesses for our inaugural <span className="font-semibold" style={{ color: '#F5E6D3' }}>€3,600/year 'All-In' plan</span>—grow with us and get personalized attention from day one.
+            Imaginta is officially open. We are accepting a limited number of businesses for our inaugural <span className="font-semibold" style={{ color: '#F5E6D3' }}>€3,600/year &apos;All-In&apos; plan</span>—grow with us and get personalized attention from day one.
           </motion.p>
         </motion.div>
 

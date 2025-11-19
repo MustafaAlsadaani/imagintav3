@@ -130,47 +130,11 @@ export default function OnboardingRoadmapBlock() {
                   </div>
 
                   {/* Center Node */}
-                  <div className="absolute left-6 lg:left-1/2 lg:-translate-x-1/2 top-0 z-10">
-                    <motion.div
-                      className="relative"
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: 0.2 }}
-                    >
-                      {/* The Node Circle */}
-                      <motion.div
-                        className="w-16 h-16 rounded-full bg-charcoal-950 border-2 flex items-center justify-center transition-all duration-500"
-                        style={{
-                          borderColor: useTransform(
-                            scrollYProgress,
-                            [nodeActivation - 0.1, nodeActivation],
-                            ['rgb(68, 64, 60)', 'rgb(245, 158, 11)'] // charcoal-700 to clay-500
-                          ),
-                          boxShadow: useTransform(
-                            scrollYProgress,
-                            [nodeActivation - 0.1, nodeActivation],
-                            [
-                              '0 0 0px rgba(245, 158, 11, 0)',
-                              '0 0 20px rgba(245, 158, 11, 0.5)',
-                            ]
-                          ),
-                        }}
-                      >
-                        <motion.div
-                          style={{
-                            color: useTransform(
-                              scrollYProgress,
-                              [nodeActivation - 0.1, nodeActivation],
-                              ['rgb(120, 113, 108)', 'rgb(255, 255, 255)'] // stone-500 to white
-                            ),
-                          }}
-                        >
-                          <Icon className="w-8 h-8" strokeWidth={2} />
-                        </motion.div>
-                      </motion.div>
-                    </motion.div>
-                  </div>
+                  <AnimatedNode
+                    Icon={Icon}
+                    scrollProgress={scrollYProgress}
+                    activationThreshold={nodeActivation}
+                  />
 
                   {/* Right Content (Desktop) */}
                   <div className={`hidden lg:block ${isLeft ? 'order-2' : ''}`}>
@@ -202,6 +166,57 @@ export default function OnboardingRoadmapBlock() {
         </div>
       </div>
     </section>
+  );
+}
+
+// Animated Node Component
+interface AnimatedNodeProps {
+  Icon: LucideIcon;
+  scrollProgress: any;
+  activationThreshold: number;
+}
+
+function AnimatedNode({ Icon, scrollProgress, activationThreshold }: AnimatedNodeProps) {
+  const borderColor = useTransform(
+    scrollProgress,
+    [activationThreshold - 0.1, activationThreshold],
+    ['rgb(68, 64, 60)', 'rgb(245, 158, 11)']
+  );
+
+  const boxShadow = useTransform(
+    scrollProgress,
+    [activationThreshold - 0.1, activationThreshold],
+    ['0 0 0px rgba(245, 158, 11, 0)', '0 0 20px rgba(245, 158, 11, 0.5)']
+  );
+
+  const iconColor = useTransform(
+    scrollProgress,
+    [activationThreshold - 0.1, activationThreshold],
+    ['rgb(120, 113, 108)', 'rgb(255, 255, 255)']
+  );
+
+  return (
+    <div className="absolute left-6 lg:left-1/2 lg:-translate-x-1/2 top-0 z-10">
+      <motion.div
+        className="relative"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, delay: 0.2 }}
+      >
+        <motion.div
+          className="w-16 h-16 rounded-full bg-charcoal-950 border-2 flex items-center justify-center transition-all duration-500"
+          style={{
+            borderColor,
+            boxShadow,
+          }}
+        >
+          <motion.div style={{ color: iconColor }}>
+            <Icon className="w-8 h-8" strokeWidth={2} />
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </div>
   );
 }
 

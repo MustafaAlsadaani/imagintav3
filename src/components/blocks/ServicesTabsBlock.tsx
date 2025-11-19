@@ -20,7 +20,7 @@ const serviceTabs: ServiceTab[] = [
     icon: MonitorSmartphone,
     label: '1 Web & E-commerce',
     headline: 'Your 24/7 Digital Storefront',
-    copy: "We build and maintain your high-performance website or online store, on any platform, so you're always open for business.",
+    copy: "We build and maintain your high-performance website or online store, on any platform, so you&apos;re always open for business.",
     includes: [
       'Custom Shopify Stores',
       'WordPress Sites',
@@ -186,7 +186,7 @@ export default function ServicesTabsBlock() {
                   {/* Feature List - Gold Checkmarks */}
                   <div className="mb-8 flex-grow">
                     <h4 className="font-mono text-xs uppercase tracking-widest text-clay-400 mb-6">
-                      What's Included
+                      What&apos;s Included
                     </h4>
                     <div className="space-y-4">
                       {activeService.includes.map((item, index) => (

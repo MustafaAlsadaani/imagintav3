@@ -12,7 +12,8 @@
       "Bash(fi)",
       "mcp__ide__getDiagnostics",
       "Bash(dir /s /b \"C:\\Users\\musta\\Videos\\imaginta\\src\\components\")",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []

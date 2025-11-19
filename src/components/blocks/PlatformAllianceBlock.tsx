@@ -132,7 +132,7 @@ export default function PlatformAllianceBlock() {
           </h2>
 
           <p className="font-body text-base md:text-lg text-stone-500 max-w-2xl mx-auto leading-relaxed">
-            Seamlessly integrated with the world's most trusted platforms
+            Seamlessly integrated with the world&apos;s most trusted platforms
           </p>
         </div>
 
